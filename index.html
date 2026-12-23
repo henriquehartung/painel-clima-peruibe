@@ -24,7 +24,22 @@ footer{display:flex;justify-content:space-between;gap:12px;color:#7188a2;font-si
 .city-picker{display:inline-flex;align-items:center;gap:9px;margin-top:8px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px}
 .city-picker select{background:#0b1726;color:var(--text);border:1px solid #31506d;border-radius:9px;padding:8px 11px;font:600 13px inherit;cursor:pointer}
 @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.hero{grid-column:span 2}.hourly,.forecast{grid-column:span 2}.hours{grid-template-columns:repeat(4,1fr)}.days{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:560px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.hero,.hourly,.forecast{grid-column:span 1}.hero{min-height:190px}.weather-icon{font-size:65px;margin-right:1%}.hours{grid-template-columns:repeat(4,1fr)}.days{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start}.clock{font-size:18px}}
+@media(max-width:560px){
+ .wrap{padding:12px}
+ header{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:14px}
+ .header-right{text-align:left;width:100%;display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:5px}
+ .clock{font-size:20px}.date{font-size:12px;width:100%}
+ .city-picker{margin-top:4px}
+ .grid{grid-template-columns:1fr;gap:11px}
+ .hero,.hourly,.forecast{grid-column:span 1}
+ .card{padding:15px;border-radius:15px}
+ .hero{min-height:165px}.temp{font-size:66px}.weather-icon{font-size:62px;margin-right:1%}
+ .metrics{gap:8px}.metric{padding:11px}.metric-value{font-size:20px}
+ .hours{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .hour{padding:10px 3px}.hour-temp{font-size:16px}
+ .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ footer{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -89,6 +104,8 @@ async function load(){
  }catch(e){$('status').textContent='Falha ao atualizar';$('message').textContent='Verifique a conexão com a internet.';$('message').className='error';console.error(e)}
 }
 $('city').addEventListener('change',e=>{selectedCity=e.target.value;load()});
+function detectDevice(){document.body.classList.toggle('mobile-device',window.matchMedia('(max-width: 700px)').matches)}
+detectDevice();window.addEventListener('resize',detectDevice);
 updateClock();setInterval(updateClock,1000);load();setInterval(load,15*60*1000);$('refresh').addEventListener('click',load);
 </script>
 </body></html>
